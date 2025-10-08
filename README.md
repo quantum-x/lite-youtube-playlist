@@ -2,17 +2,15 @@
 
 A lightweight YouTube playlist component built on top of [lite-youtube](https://github.com/justinribeiro/lite-youtube/) by Justin Ribeiro.
 
-## Why This Exists
+Standard YouTube embeds are heavy - and all elements are loaded by default. [lite-youtube](https://github.com/justinribeiro/lite-youtube/) solves this for single videos by loading a thumbnail first, then the full player only when clicked.
 
-YouTube embeds are heavy. They slow down your page. [lite-youtube](https://github.com/justinribeiro/lite-youtube/) solves this for single videos by loading a thumbnail first, then the full player only when clicked.
+This component, __lite-youtube-playlist__ extends that concept to playlists, to show multiple videos without the performance hit.
 
-This component extends that concept to playlists, to show multiple videos without the performance hit.
+ ![In action](demo/example.png)
 
 ## Who It's For
 
-- Developers who need YouTube playlists on their sites
-- Anyone who wants fast page loads
-- Sites with multiple video embeds
+If you're an existing user of `lite-youtube`, or you're looking for a simple, standards-compliant, lightweight embeddable YouTube embeddable playlist, this might be for you.
 
 ## Features
 
@@ -33,7 +31,7 @@ Include lite-youtube and this component:
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1/lite-youtube.min.js"></script>
-<script type="module" src="https://cdn.jsdelivr.net/gh/quantum-x/lite-youtube-playlist/dist/lite-youtube-playlist.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/quantum-x/lite-youtube-playlist/lite-youtube-playlist.min.js"></script>
 ```
 
 ## Usage
