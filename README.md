@@ -19,6 +19,7 @@ If you're an existing user of `lite-youtube`, or you're looking for a simple, st
 - Customizable: Horizontal or vertical thumbnail layouts
 - Accessible: Proper semantic HTML
 - No dependencies: Just needs lite-youtube
+- Custom thumbnails: Support for custom poster images
 
 ## Under the hood
  - The tool can be embedded via two tags, `<lite-youtube-playlist>`, or alternatively `<video lite-youtube-playlist>`
@@ -52,6 +53,30 @@ Include lite-youtube and this component:
   </video>
 </video>
 ```
+
+### Custom Thumbnails
+
+You can use custom thumbnail images for both the main player and sidebar thumbnails by adding an `<img slot="image">` element inside a playlist entry:
+
+```html
+<video lite-youtube-playlist>
+  <video playlist-entry 
+    videotitle="Video with Custom Thumbnail"
+    videodescription="This video uses a custom poster image"
+    videoid="VIDEO_ID_HERE">
+    <img slot="image" src="path/to/custom-thumbnail.jpg">
+  </video>
+  <video playlist-entry 
+    videotitle="Another Video"
+    videodescription="This one uses the default YouTube thumbnail"
+    videoid="ANOTHER_ID">
+  </video>
+</video>
+```
+
+The custom thumbnail will be used for:
+- The main video player poster image (passed to lite-youtube)
+- The sidebar thumbnail for that video
 
 ### Thumbnails with vertical tiled titles
 
@@ -94,6 +119,18 @@ Include lite-youtube and this component:
 - `params`: Additional YouTube player parameters (optional)
 - `posterquality`: Thumbnail quality (optional, default: "hqdefault")
 
+### Custom Thumbnail
+
+To use a custom thumbnail for a video entry, add an `<img slot="image">` element as a child:
+
+```html
+<video playlist-entry videoid="..." videotitle="...">
+  <img slot="image" src="path/to/custom-thumbnail.jpg">
+</video>
+```
+
+This works with both the `<video playlist-entry>` syntax and the old `<video-entry>` syntax.
+
 ## Backward Compatibility
 
 Old syntax still works:
@@ -101,6 +138,16 @@ Old syntax still works:
 ```html
 <lite-youtube-playlist>
   <video-entry videoid="..." videotitle="..."></video-entry>
+</lite-youtube-playlist>
+```
+
+Custom thumbnails also work with the old syntax:
+
+```html
+<lite-youtube-playlist>
+  <video-entry videoid="..." videotitle="...">
+    <img slot="image" src="custom-thumbnail.jpg">
+  </video-entry>
 </lite-youtube-playlist>
 ```
 

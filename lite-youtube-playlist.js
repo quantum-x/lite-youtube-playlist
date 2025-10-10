@@ -27,14 +27,22 @@ class LiteYouTubePlaylist extends HTMLElement {
   parseVideoEntries() {
     // Support both old custom tags and new video tag with playlist-entry attribute
     const videoEntries = this.querySelectorAll('video[playlist-entry], video-entry');
-    this.videos = Array.from(videoEntries).map(entry => ({
-      videoid: entry.getAttribute('videoid'),
-      videotitle: entry.getAttribute('videotitle') || 'Untitled Video',
-      videodescription: entry.getAttribute('videodescription') || 'Video description will be displayed here, but truncated so that it will only show a maximum of two lines of text. This will prevent the page elements moving during loading.',
-      videoStartAt: entry.getAttribute('videoStartAt') || '0',
-      params: entry.getAttribute('params') || '',
-      posterquality: entry.getAttribute('posterquality') || 'hqdefault'
-    }));
+    this.videos = Array.from(videoEntries).map(entry => {
+      // Check for custom thumbnail image
+      const customThumbnail = entry.querySelector('img[slot="image"]');
+      const customThumbnailSrc = customThumbnail ? customThumbnail.getAttribute('src') : null;
+      
+      return {
+        videoid: entry.getAttribute('videoid'),
+        videotitle: entry.getAttribute('videotitle') || 'Untitled Video',
+        videodescription: entry.getAttribute('videodescription') || 'Video description will be displayed here, but truncated so that it will only show a maximum of two lines of text. This will prevent the page elements moving during loading.',
+        videoStartAt: entry.getAttribute('videoStartAt') || '0',
+        params: entry.getAttribute('params') || '',
+        posterquality: entry.getAttribute('posterquality') || 'hqdefault',
+        customThumbnail: customThumbnailSrc,
+        customThumbnailElement: customThumbnail ? customThumbnail.cloneNode(true) : null
+      };
+    });
   }
 
   get thumbLayout() {
@@ -61,6 +69,14 @@ class LiteYouTubePlaylist extends HTMLElement {
     if (sidebar) {
       sidebar.scrollTop = this.sidebarScrollPosition;
     }
+  }
+
+  getThumbnailUrl(video) {
+    // Use custom thumbnail if available, otherwise use YouTube thumbnail
+    if (video.customThumbnail) {
+      return video.customThumbnail;
+    }
+    return `https://img.youtube.com/vi/${video.videoid}/${video.posterquality}.jpg`;
   }
 
   render() {
@@ -411,6 +427,11 @@ class LiteYouTubePlaylist extends HTMLElement {
     const currentVideo = this.videos[this.currentVideoIndex];
     const params = this.buildParams(currentVideo.params, this.autoPlayThumb);
     
+    // If there's a custom thumbnail, include it in the lite-youtube element
+    const customThumbnailHTML = currentVideo.customThumbnailElement 
+      ? currentVideo.customThumbnailElement.outerHTML 
+      : '';
+    
     return `
       <lite-youtube
         videoid="${currentVideo.videoid}"
@@ -418,7 +439,7 @@ class LiteYouTubePlaylist extends HTMLElement {
         videoStartAt="${currentVideo.videoStartAt}"
         params="${params}"
         posterquality="${currentVideo.posterquality}"
-      ></lite-youtube>
+      >${customThumbnailHTML}</lite-youtube>
     `;
   }
 
@@ -440,7 +461,7 @@ class LiteYouTubePlaylist extends HTMLElement {
            data-index="${index}">
         <img 
           class="thumbnail-image" 
-          src="https://img.youtube.com/vi/${video.videoid}/${video.posterquality}.jpg"
+          src="${this.getThumbnailUrl(video)}"
           alt="${video.videotitle}"
           loading="lazy"
         />

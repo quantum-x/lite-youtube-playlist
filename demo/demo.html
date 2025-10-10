@@ -89,6 +89,32 @@
         </div>
 
         <div class="demo-section">
+            <div class="demo-title">With Custom Thumbnails</div>
+            <video lite-youtube-playlist>
+                <video playlist-entry 
+                    videotitle="Big Buck Bunny - Official Trailer"
+                    videodescription="This video demonstrates a custom thumbnail image instead of the default YouTube thumbnail."
+                    videoid="YE7VzlLtp-4"
+                    posterquality="hqdefault">
+                    <img slot="image" src="https://picsum.photos/seed/bunny/480/360">
+                </video>
+                <video playlist-entry 
+                    videotitle="Sintel - Third Open Movie by Blender Foundation"
+                    videodescription="This video uses the default YouTube thumbnail for comparison."
+                    videoid="eRsGyueVLvQ"
+                    posterquality="hqdefault">
+                </video>
+                <video playlist-entry 
+                    videotitle="Tears of Steel - Fourth Open Movie by Blender Foundation"
+                    videodescription="Another custom thumbnail example using a placeholder image."
+                    videoid="R6MlUcmOul8"
+                    posterquality="hqdefault">
+                    <img slot="image" src="https://picsum.photos/seed/steel/480/360">
+                </video>
+            </video>
+        </div>
+
+        <div class="demo-section">
             <div class="demo-title">Vertical Thumbnails Layout</div>
             <video lite-youtube-playlist thumb-layout="vertical">
                 <video playlist-entry 
@@ -159,10 +185,30 @@
                 </video-entry>
             </lite-youtube-playlist>
         </div>
+
+        <div class="demo-section">
+            <div class="demo-title">Old Syntax with Custom Thumbnails</div>
+            <lite-youtube-playlist>
+                <video-entry 
+                    videotitle="Big Buck Bunny with Custom Thumbnail"
+                    videodescription="Demonstrating custom thumbnails work with the old syntax too."
+                    videoid="YE7VzlLtp-4"
+                    posterquality="hqdefault">
+                    <img slot="image" src="https://picsum.photos/seed/oldstyle/480/360">
+                </video-entry>
+                <video-entry 
+                    videotitle="Sintel - Default Thumbnail"
+                    videodescription="This one uses the standard YouTube thumbnail."
+                    videoid="eRsGyueVLvQ"
+                    posterquality="hqdefault">
+                </video-entry>
+            </lite-youtube-playlist>
+        </div>
     </div>
     <!-- Load lite-youtube first with async for better performance -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1/lite-youtube.min.js" async crossorigin></script>
     <!-- Then load our playlist component with async -->
     <script type="module" src="https://cdn.jsdelivr.net/gh/quantum-x/lite-youtube-playlist/lite-youtube-playlist.min.js" async crossorigin></script>
+
 </body>
 </html>

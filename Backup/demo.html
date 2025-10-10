@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lite YouTube Playlist Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+        }
+        
+        .demo-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #555;
+        }
+    </style>
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1/lite-youtube.min.js" as="script" crossorigin>
+    <link rel="preload" href="lite-youtube-playlist.js" as="script">
+</head>
+<body>
+    <div class="container">
+        <h1>Lite YouTube Playlist Component Demo</h1>
+        
+        <div class="demo-section">
+            <div class="demo-title">Default Configuration (horizontal thumbnails, with video text, auto-play enabled)</div>
+            <lite-youtube-playlist>
+                <video-entry 
+                    videotitle="Big Buck Bunny - Official Trailer"
+                    videodescription="Big Buck Bunny is a short computer-animated comedy film by the Blender Institute, part of the Blender Foundation. Like the foundation's previous film Elephants Dream, the film was made using Blender, a free software application for animation made by the same foundation."
+                    videoid="YE7VzlLtp-4"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Sintel - Third Open Movie by Blender Foundation"
+                    videodescription="Sintel is an independently produced short film, initiated by the Blender Foundation as a means to further improve and validate the free/open source 3D creation suite Blender. With initial funding provided by 1000s of donations via the internet community."
+                    videoid="eRsGyueVLvQ"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Tears of Steel - Fourth Open Movie by Blender Foundation"
+                    videodescription="Tears of Steel was realized with crowd-funding by users of the open source 3D creation tool Blender. Target was to improve the quality and stability of Blender, especially for complex production work."
+                    videoid="R6MlUcmOul8"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Cosmos Laundromat - First Cycle"
+                    videodescription="On a desolate island, a suicidal sheep named Franck meets his fate in a quirky salesman, who offers him the gift of a lifetime. Little does he know that he can only handle this much 'lifetime'."
+                    videoid="Y-rmzh0PI3c"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Agent 327: Operation Barbershop"
+                    videodescription="Agent 327 is investigating a clue that leads him to a shady barbershop in Amsterdam. Little does he know that he is being watched by mercenary Boris Kloris."
+                    videoid="mN0zPOpADL4"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Spring - Blender Open Movie"
+                    videodescription="Spring is the story of a shepherd girl and her dog, who face ancient spirits in order to continue the cycle of life. This poetic and visually stunning short film was written and directed by Andy Goralczyk."
+                    videoid="WhWc3b3KhnY"
+                    posterquality="hqdefault">
+                </video-entry>
+            </lite-youtube-playlist>
+        </div>
+
+        <div class="demo-section">
+            <div class="demo-title">Vertical Thumbnails Layout</div>
+            <lite-youtube-playlist thumb-layout="vertical">
+                <video-entry 
+                    videotitle="Big Buck Bunny - Official Trailer"
+                    videodescription="Big Buck Bunny is a short computer-animated comedy film by the Blender Institute, part of the Blender Foundation."
+                    videoid="YE7VzlLtp-4"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Sintel - Third Open Movie by Blender Foundation"
+                    videodescription="Sintel is an independently produced short film, initiated by the Blender Foundation as a means to further improve and validate the free/open source 3D creation suite Blender."
+                    videoid="eRsGyueVLvQ"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Tears of Steel - Fourth Open Movie by Blender Foundation"
+                    videodescription="Tears of Steel was realized with crowd-funding by users of the open source 3D creation tool Blender."
+                    videoid="R6MlUcmOul8"
+                    posterquality="hqdefault">
+                </video-entry>
+            </lite-youtube-playlist>
+        </div>
+
+        <div class="demo-section">
+            <div class="demo-title">Without Video Text and Auto-play Disabled</div>
+            <lite-youtube-playlist video-text="false" auto-play-thumb="false">
+                <video-entry 
+                    videotitle="Big Buck Bunny - Official Trailer"
+                    videodescription="Big Buck Bunny is a short computer-animated comedy film by the Blender Institute, part of the Blender Foundation."
+                    videoid="YE7VzlLtp-4"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Sintel - Third Open Movie by Blender Foundation"
+                    videodescription="Sintel is an independently produced short film, initiated by the Blender Foundation."
+                    videoid="eRsGyueVLvQ"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Tears of Steel - Fourth Open Movie by Blender Foundation"
+                    videodescription="Tears of Steel was realized with crowd-funding by users of the open source 3D creation tool Blender."
+                    videoid="R6MlUcmOul8"
+                    posterquality="hqdefault">
+                </video-entry>
+            </lite-youtube-playlist>
+        </div>
+
+        <div class="demo-section">
+            <div class="demo-title">Live test</div>
+
+            <lite-youtube-playlist thumb-layout="vertical"  auto-play-thumb="true">
+                <video-entry 
+                    videotitle="SignalSDR Pro: Portable Power for 5G Audits with the right price."
+                    videodescription="When precision matters, your gear can't fall short. Introducing the SignalSDR Pro—your ultimate portable software-defined radio solution designed specifically for pentesters, security researchers, and wireless professionals."
+                    videoid="gPA4BklQlow"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="Lab401 Interview: KJ Lau, SignalSDR's creator"
+                    videodescription="Step backstage with Lab401 and KJ Lau - learn about the SignalSDR's origin story, and how this revolutionary new SDR platform could change the way you think about SDR."
+                    videoid="gsS8m4W6Lek"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="TR
+Fuzzing 5G Baseband with SignalSDR Pro + 5ghoul "
+                    videodescription="5G Fuzzing with the SignalSDR Pro - a new powerful, portable and affordable SDR system."
+                    videoid="XXR_ih3aO1g"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="TR
+Fuzzing 5G Baseband with SignalSDR Pro + 5ghoul "
+                    videodescription="5G Fuzzing with the SignalSDR Pro - a new powerful, portable and affordable SDR system."
+                    videoid="XXR_ih3aO1g"
+                    posterquality="hqdefault">
+                </video-entry>
+                <video-entry 
+                    videotitle="TR
+Fuzzing 5G Baseband with SignalSDR Pro + 5ghoul "
+                    videodescription="5G Fuzzing with the SignalSDR Pro - a new powerful, portable and affordable SDR system."
+                    videoid="XXR_ih3aO1g"
+                    posterquality="hqdefault">
+                </video-entry>
+            </lite-youtube-playlist>
+
+	</div>
+    </div>
+    <!-- Load lite-youtube first with async for better performance -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1/lite-youtube.min.js" async crossorigin></script>
+    <!-- Then load our playlist component with async -->
+    <script type="module" src="lite-youtube-playlist.js" async></script>
+</body>
+</html>
